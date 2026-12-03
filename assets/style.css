@@ -1,0 +1,113 @@
+/* Skjermstilar. Berre systemskrifter, ingen eksterne ressursar. Kontrastar ≥ 4.5:1 (WCAG AA). */
+:root {
+  --tekst: #1a1a1a; --dempet: #4a4a4a; --bakgrunn: #ffffff; --flate: #f3f5f7;
+  --primar: #0b5394; --primar-mork: #073763; --aksent: #b3261e; --kant: #c9cfd6;
+  --fokus: #ffbf47; --maks: 72rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: var(--tekst); background: var(--bakgrunn); }
+.ramme { max-width: var(--maks); margin: 0 auto; padding: 0 1rem; }
+a { color: var(--primar); text-underline-offset: .15em; }
+a:hover { color: var(--primar-mork); }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--tekst); }
+.hopp { position: absolute; left: -999px; top: 0; background: var(--tekst); color: #fff; padding: .5rem 1rem; z-index: 10; }
+.hopp:focus { left: 0; }
+.skjult { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topp { background: var(--primar-mork); color: #fff; padding: 1rem 0; }
+.logo { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.logo span { color: #ffd966; }
+.logo:hover { color: #fff; text-decoration: underline; }
+.undertittel { margin: .2rem 0 0; color: #e6eef7; }
+main { padding: 1.5rem 1rem 3rem; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; margin: .5rem 0 .75rem; }
+.ingress { font-size: 1.15rem; color: var(--dempet); max-width: 45rem; }
+.liten { font-size: 1rem; margin: 0 0 .4rem; }
+.oversikt { display: grid; gap: 1.5rem; }
+@media (min-width: 52rem) { .oversikt { grid-template-columns: 17rem 1fr; align-items: start; } }
+.filter { background: var(--flate); border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; }
+.sok-etikett { font-weight: 700; display: block; margin-bottom: .25rem; }
+#sok { width: 100%; font: inherit; padding: .55rem .6rem; border: 2px solid var(--dempet); border-radius: 6px; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+legend { font-weight: 700; margin-bottom: .25rem; }
+fieldset label { display: flex; gap: .5rem; align-items: center; padding: .25rem 0; min-height: 44px; cursor: pointer; }
+fieldset input { width: 1.2rem; height: 1.2rem; accent-color: var(--primar); }
+.knapp { display: inline-block; font: inherit; font-weight: 600; background: var(--primar); color: #fff; border: 2px solid var(--primar); border-radius: 6px; padding: .55rem 1rem; text-decoration: none; cursor: pointer; min-height: 44px; }
+.knapp:hover { background: var(--primar-mork); color: #fff; }
+.knapp.sekundaer { background: #fff; color: var(--primar); margin-top: 1rem; }
+.kortliste { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .kortliste { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); } }
+.kort { border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; background: #fff; }
+.kort[hidden] { display: none; }
+.kort h2 { font-size: 1.25rem; margin: 0 0 .4rem; }
+#tal { font-weight: 600; margin-top: 0; }
+.taggar { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.taggar li { background: #e3ecf6; color: #0a2f55; border-radius: 999px; padding: .1rem .65rem; font-size: .875rem; }
+.utskriftsval ul, .utskrift-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.utskriftsval { margin: 1.25rem 0; }
+.utskrift-nav { background: var(--flate); border: 1px solid var(--kant); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1.5rem; }
+.utskrift-nav a[aria-current] { font-weight: 700; color: var(--tekst); }
+.tips { color: var(--dempet); font-size: .95rem; }
+.del { border-top: 4px solid var(--primar); margin-top: 2rem; padding-top: .5rem; max-width: 48rem; }
+.del-laerar { border-top-color: var(--aksent); }
+.del-merke { text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; font-weight: 700; color: var(--dempet); margin: 0; }
+.del h2 { margin-top: .2rem; }
+.tryggleik { border-left: 4px solid var(--aksent); background: #fdf1f0; padding: .25rem 1rem; margin: 1rem 0; }
+.fakta { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+.fakta dt { font-weight: 700; }
+.fakta dd { margin: 0; }
+figure { margin: 1rem 0; }
+img { max-width: 100%; height: auto; }
+figcaption { color: var(--dempet); font-size: .95rem; }
+.variantval { background: #fff8e1; border: 2px solid #8a6d00; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; max-width: 48rem; }
+.val-rad { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; }
+.variantval label[for] { display: block; font-weight: 700; margin-bottom: .25rem; }
+.variantval select { font: inherit; padding: .45rem .5rem; min-height: 44px; border: 2px solid var(--dempet); border-radius: 6px; background: #fff; }
+.niva-val { margin: 0; display: flex; gap: .25rem 1rem; flex-wrap: wrap; }
+.niva-val legend { width: 100%; }
+.variant { border-left: 3px solid var(--kant); padding-left: .75rem; margin: .75rem 0; }
+.variant[hidden] { display: none; }
+.variant-merke { margin: 0; }
+.variant-merke:empty { display: none; }
+.merke { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 4px; padding: 0 .4rem; }
+.merke-niva { background: #0a2f55; color: #fff; }
+.merke-trinn { background: #e3ecf6; color: #0a2f55; }
+.merke-type { background: #1e5631; color: #fff; }
+.variant-type { border-left-color: #1e5631; }
+/* Bilete inne i teksten, t.d. i steg-for-steg-instruksjonar */
+.bilete-i-tekst { margin: .75rem 0; }
+.bilete-i-tekst img { max-width: min(100%, 28rem); border-radius: 4px; }
+li > .bilete-i-tekst { margin: .5rem 0 1rem; }
+/* Merkelappar blir berre viste når fleire variantar er synlege samstundes */
+body[data-niva]:not([data-niva="alle"]) .merke-niva,
+body[data-trinn]:not([data-trinn="alle"]) .merke-trinn,
+body[data-type]:not([data-type="alle"]) .merke-type { display: none; }
+.valt-variant { text-transform: none; letter-spacing: 0; }
+.ressursar { background: var(--flate); border: 1px solid var(--kant); border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; max-width: 48rem; }
+.ressursliste { padding-left: 1.2rem; }
+.ressursliste li { margin: .3rem 0; }
+.filinfo { color: var(--dempet); }
+.filnamn { display: none; }
+mark.manglar { background: #ffe08a; color: #000; font-weight: 700; padding: 0 .2rem; }
+.botn { border-top: 1px solid var(--kant); color: var(--dempet); padding: 1rem 0; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* Byggeinstruksjon */
+.bygg-boks { background: #eef6f0; border: 2px solid #1e5631; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; max-width: 48rem; }
+.bygg-boks p { margin: .25rem 0 .5rem; }
+.bygg-merknad { border-left: 4px solid #1e5631; background: #eef6f0; padding: .25rem 1rem; margin: 1rem 0; }
+.del-bygg { border-top-color: #1e5631; }
+.ingen-elevark { background: var(--flate); border: 1px solid var(--kant); border-radius: 8px; padding: .75rem 1rem; max-width: 48rem; }
+[hidden] { display: none !important; }
+/* Bilete på kort og aktivitetsside */
+.kort { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.kort > h2, .kort > p { padding: 0 1rem; }
+.kort > h2 { margin-top: .75rem; }
+.kort > p:last-child { margin-bottom: 1rem; }
+.kortbilete { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--flate); }
+.kortbilete-tom { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e3ecf6, #c9dcef); }
+.kortbilete-tom span { font-size: 3rem; font-weight: 700; color: #0a2f55; }
+.kort:focus-within { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.framsidebilete { margin: 0 0 1rem; max-width: 48rem; }
+.framsidebilete img { width: 100%; max-height: 28rem; object-fit: cover; border-radius: 8px; }
+/* Banner i førehandsvisinga frå redaktøren (blir ikkje brukt på den publiserte sida) */
+.forehandsvis-banner { background: #5b2a86; color: #fff; padding: .6rem 0; font-size: .95rem; }

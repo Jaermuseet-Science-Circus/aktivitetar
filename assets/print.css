@@ -1,0 +1,33 @@
+/* Utskrift på A4. Elevark og lærarrettleiing startar alltid på ny side. */
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 11pt; }
+body { color: #000; background: #fff; }
+.topp, .botn, .hopp, .ikkje-utskrift, .utskriftsval, .brodsmule, .filter, script { display: none !important; }
+main { padding: 0; max-width: none; }
+.ramme { max-width: none; padding: 0; }
+a { color: #000; text-decoration: none; }
+.del { border-top: 2pt solid #000; margin: 0; padding-top: 4mm; max-width: none; break-before: page; page-break-before: always; }
+.del:first-of-type, .utskriftside .del-elev:first-of-type { break-before: auto; page-break-before: auto; }
+/* På vanleg aktivitetsside: tittel og taggar først, så elevark på eiga side. */
+body:not(.utskriftside) .del-elev { break-before: page; page-break-before: always; }
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+ul, ol, figure, .tryggleik, .fakta, li { break-inside: avoid; page-break-inside: avoid; }
+p { orphans: 3; widows: 3; }
+.tryggleik { background: none; border-left: 3pt solid #000; }
+.taggar li { background: none; border: 1px solid #000; }
+img { max-height: 90mm; }
+.bilete-i-tekst { break-inside: avoid; page-break-inside: avoid; }
+.bilete-i-tekst img { max-height: 60mm; max-width: 100mm; }
+.merke-type { background: none; color: #000; border: 1pt solid #000; }
+mark.manglar { background: none; border: 1pt solid #000; }
+.variant { border-left: 1pt solid #000; padding-left: 3mm; break-inside: avoid; page-break-inside: avoid; }
+.variant[hidden] { display: none !important; }
+.merke-niva { background: none; color: #000; border: 1pt solid #000; }
+.merke-trinn { background: none; color: #000; border: 1pt dashed #000; }
+.filnamn { display: inline; }
+.ressursliste a { text-decoration: underline; }
+.bygg-boks { display: none !important; }
+.bygg-merknad { background: none; border-left: 3pt solid #000; }
+.ingen-elevark { border: 1pt solid #000; }
+.framsidebilete img { max-height: 70mm; width: auto; }
+.forehandsvis-banner { display: none !important; }
