@@ -31,6 +31,10 @@
     Array.prototype.forEach.call(document.querySelectorAll(".variant"), function (v) {
       v.hidden = !Object.keys(val).every(function (k) { return passar(v.getAttribute("data-" + k), val[k]); });
     });
+    // Fasane i lærarrettleiinga (5E) som berre gjeld bestemte typar, t.d. engage = demonstrasjon
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fase-typar]"), function (f) {
+      f.hidden = val.type !== "alle" && f.getAttribute("data-fase-typar").split(" ").indexOf(val.type) === -1;
+    });
     // Typar utan elevark (t.d. demonstrasjon): skjul elevarket og utskriftsknappane for det
     var utan = (skjema.getAttribute("data-utan-elevark") || "").split(" ").indexOf(val.type) !== -1 && val.type !== "alle";
     Array.prototype.forEach.call(document.querySelectorAll(".del-elev, .krev-elevark"), function (e) {

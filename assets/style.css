@@ -50,6 +50,13 @@ fieldset input { width: 1.2rem; height: 1.2rem; accent-color: var(--primar); }
 .tips { color: var(--dempet); font-size: .95rem; }
 .del { border-top: 4px solid var(--primar); margin-top: 2rem; padding-top: .5rem; max-width: 48rem; }
 .del-laerar { border-top-color: var(--aksent); }
+/* Lærarrettleiinga etter 5E: fasane blir nummererte automatisk (skjulte fasar blir ikkje talde) */
+.fasar { counter-reset: fase; }
+.fase { counter-increment: fase; margin-top: 1.5rem; }
+.fase-tittel { border-bottom: 2px solid var(--kant); padding-bottom: .2rem; }
+.fase-tittel::before { content: counter(fase) ". "; }
+.fase-5e { font-weight: 700; }
+.oppgave-tilvising { font-style: italic; }
 .del-merke { text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; font-weight: 700; color: var(--dempet); margin: 0; }
 .del h2 { margin-top: .2rem; }
 .tryggleik { border-left: 4px solid var(--aksent); background: #fdf1f0; padding: .25rem 1rem; margin: 1rem 0; }
@@ -111,3 +118,32 @@ mark.manglar { background: #ffe08a; color: #000; font-weight: 700; padding: 0 .2
 .framsidebilete img { width: 100%; max-height: 28rem; object-fit: cover; border-radius: 8px; }
 /* Banner i førehandsvisinga frå redaktøren (blir ikkje brukt på den publiserte sida) */
 .forehandsvis-banner { background: #5b2a86; color: #fff; padding: .6rem 0; font-size: .95rem; }
+
+/* ---------- Nettvising: tydelege fasar og delar (berre skjerm – utskrifta held fram enkel og kvit) ---------- */
+.fase-hint { color: var(--dempet); font-size: .95rem; margin: 0 0 .5rem; }
+@media screen {
+  /* Lærarrettleiinga: kvar 5E-fase blir eit eige kort med farge og nummer */
+  .fase { --fase: #0b5394; --fase-flate: #e8f0fa; border: 1px solid var(--kant); border-left: 6px solid var(--fase); border-radius: 10px; background: #fff; padding: 0 1rem 1rem; margin: 1.5rem 0; overflow: hidden; }
+  .fase-engage { --fase: #8a4b00; --fase-flate: #fff4e0; }
+  .fase-explore { --fase: #1e5631; --fase-flate: #eaf5ec; }
+  .fase-explain { --fase: #0b5394; --fase-flate: #e8f0fa; }
+  .fase-elaborate { --fase: #6a1b9a; --fase-flate: #f4eaf8; }
+  .fase-tittel { display: block; margin: 0 -1rem; padding: .7rem 1rem; background: var(--fase-flate); color: var(--fase); border-bottom: 1px solid var(--kant); font-size: 1.2rem; }
+  .fase-tittel::before { content: counter(fase); margin-right: .6rem; vertical-align: middle; display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--fase); color: #fff; font-size: 1rem; }
+  .fase-hint { margin: .6rem 0 .75rem; font-style: italic; }
+  .fase .variant-type { border-left-color: var(--fase); }
+  .fase h4 { color: var(--fase); }
+
+  /* Elevarket: fellestekst som ingress, utforsk / forsøk / oppgåver som kort */
+  .elev-felles { font-size: 1.1rem; background: var(--flate); border-radius: 10px; padding: .25rem 1rem; margin: 1rem 0; }
+  .elev-felles:empty { display: none; }
+  .del-elev > .variant-type, .del-elev > .oppgaver { --del: #1e5631; --del-flate: #eaf5ec; border: 1px solid var(--kant); border-left: 6px solid var(--del); border-radius: 10px; padding: 0 1rem .75rem; margin: 1.25rem 0; background: #fff; overflow: hidden; }
+  .del-elev > .variant-type[data-type="forsok"] { --del: #0b5394; --del-flate: #e8f0fa; }
+  .del-elev > .oppgaver { --del: #6a1b9a; --del-flate: #f4eaf8; }
+  .del-elev > .variant-type > h3:first-child, .del-elev > .oppgaver > h3:first-child { margin: 0 -1rem .5rem; padding: .6rem 1rem; background: var(--del-flate); color: var(--del); border-bottom: 1px solid var(--kant); }
+  .del-elev > .variant-type h4 { color: var(--del); }
+  .del-elev > .oppgaver .variant { border-left-color: var(--del); }
+
+  /* Elevark og lærarrettleiing skil seg tydeleg på same side */
+  .del { border-top-width: 6px; }
+}
