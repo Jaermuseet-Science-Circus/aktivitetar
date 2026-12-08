@@ -17,7 +17,9 @@ p { orphans: 3; widows: 3; }
 .taggar li { background: none; border: 1px solid #000; }
 img { max-height: 90mm; }
 .bilete-i-tekst { break-inside: avoid; page-break-inside: avoid; }
-.bilete-i-tekst img { max-height: 60mm; max-width: 100mm; }
+.bilete-i-tekst img { max-height: 60mm; max-width: 100mm; width: auto; }
+.bilete-liten img { max-height: 40mm; max-width: 55mm; }
+.bilete-stor img { max-height: 110mm; max-width: 100%; }
 .merke-type { background: none; color: #000; border: 1pt solid #000; }
 mark.manglar { background: none; border: 1pt solid #000; }
 .variant { border-left: 1pt solid #000; padding-left: 3mm; break-inside: avoid; page-break-inside: avoid; }

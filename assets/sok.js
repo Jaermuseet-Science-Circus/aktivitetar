@@ -9,11 +9,33 @@
   function valde(namn) {
     return Array.prototype.slice.call(skjema.querySelectorAll('input[name="' + namn + '"]:checked')).map(function (i) { return i.value; });
   }
+  /* Tema blir først viste når eitt eller fleire fag er valde, og då berre tema som finst i aktivitetar
+     med desse faga. Utan JavaScript blir alle tema viste. */
+  var temaHint = document.getElementById("tema-hint");
+  var temaEtikettar = Array.prototype.slice.call(skjema.querySelectorAll('input[name="tema"]')).map(function (i) { return i.parentNode; });
+  function oppdaterTema() {
+    var fag = valde("fag"), lov = {};
+    kort.forEach(function (k) {
+      var kf = JSON.parse(k.dataset.fag);
+      if (fag.some(function (f) { return kf.indexOf(f) !== -1; })) JSON.parse(k.dataset.tema).forEach(function (t) { lov[t] = true; });
+    });
+    var synlege = 0;
+    temaEtikettar.forEach(function (l) {
+      var inp = l.querySelector("input"), vis = !!lov[inp.value];
+      l.hidden = !vis;
+      if (!vis) inp.checked = false;
+      if (vis) synlege++;
+    });
+    if (temaHint) {
+      temaHint.hidden = synlege > 0;
+      temaHint.textContent = fag.length ? "Ingen tema for dei valde faga." : "Vel eitt eller fleire fag for å sjå tema.";
+    }
+  }
   function oppdater() {
+    oppdaterTema();
     var ord = document.getElementById("sok").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     var filter = {};
     felt.forEach(function (f) { filter[f] = valde(f); });
-    var varighet = valde("varighet");
     var synlege = 0;
     kort.forEach(function (k) {
       var ok = ord.every(function (o) { return k.dataset.sok.indexOf(o) !== -1; });
@@ -24,7 +46,6 @@
           ok = filter[f].some(function (v) { return verdiar.indexOf(v) !== -1; });
         }
       });
-      if (ok && varighet.length) ok = varighet.indexOf(k.dataset.varighet) !== -1;
       k.hidden = !ok;
       if (ok) synlege++;
     });

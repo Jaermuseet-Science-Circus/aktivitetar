@@ -26,6 +26,7 @@ h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; margin: .5rem 0 .7
 .oversikt { display: grid; gap: 1.5rem; }
 @media (min-width: 52rem) { .oversikt { grid-template-columns: 17rem 1fr; align-items: start; } }
 .filter { background: var(--flate); border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; }
+.tema-hint { color: var(--dempet); margin: .25rem 0; font-size: .95rem; }
 .sok-etikett { font-weight: 700; display: block; margin-bottom: .25rem; }
 #sok { width: 100%; font: inherit; padding: .55rem .6rem; border: 2px solid var(--dempet); border-radius: 6px; }
 fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
@@ -83,7 +84,10 @@ figcaption { color: var(--dempet); font-size: .95rem; }
 .variant-type { border-left-color: #1e5631; }
 /* Bilete inne i teksten, t.d. i steg-for-steg-instruksjonar */
 .bilete-i-tekst { margin: .75rem 0; }
-.bilete-i-tekst img { max-width: min(100%, 28rem); border-radius: 4px; }
+.bilete-i-tekst img { max-width: min(100%, 28rem); max-height: 32rem; width: auto; border-radius: 4px; }
+/* Visingsstorleik vald i redaktøren */
+.bilete-liten img { max-width: min(100%, 14rem); max-height: 18rem; }
+.bilete-stor img { max-width: 100%; max-height: 40rem; }
 li > .bilete-i-tekst { margin: .5rem 0 1rem; }
 /* Merkelappar blir berre viste når fleire variantar er synlege samstundes */
 body[data-niva]:not([data-niva="alle"]) .merke-niva,
@@ -115,7 +119,8 @@ mark.manglar { background: #ffe08a; color: #000; font-weight: 700; padding: 0 .2
 .kortbilete-tom span { font-size: 3rem; font-weight: 700; color: #0a2f55; }
 .kort:focus-within { outline: 3px solid var(--fokus); outline-offset: 2px; }
 .framsidebilete { margin: 0 0 1rem; max-width: 48rem; }
-.framsidebilete img { width: 100%; max-height: 28rem; object-fit: cover; border-radius: 8px; }
+/* Biletet blir aldri forstørra eller skore til: avlange bilete blir viste heile (beskjer dei i redaktøren om nødvendig) */
+.framsidebilete img { display: block; width: auto; max-width: 100%; max-height: 28rem; object-fit: contain; border-radius: 8px; }
 /* Banner i førehandsvisinga frå redaktøren (blir ikkje brukt på den publiserte sida) */
 .forehandsvis-banner { background: #5b2a86; color: #fff; padding: .6rem 0; font-size: .95rem; }
 
