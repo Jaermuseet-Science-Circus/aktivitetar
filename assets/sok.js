@@ -46,6 +46,11 @@
           ok = filter[f].some(function (v) { return verdiar.indexOf(v) !== -1; });
         }
       });
+      // Både type og trinn valt: aktiviteten må ha ein av typane for eitt av trinna (typar per trinn)
+      if (ok && filter.type.length && filter.trinn.length && k.dataset.kombi) {
+        var kombi = JSON.parse(k.dataset.kombi);
+        ok = filter.type.some(function (t) { return filter.trinn.some(function (x) { return kombi.indexOf(t + "|" + x) !== -1; }); });
+      }
       k.hidden = !ok;
       if (ok) synlege++;
     });

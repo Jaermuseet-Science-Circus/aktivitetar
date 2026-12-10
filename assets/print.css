@@ -40,3 +40,14 @@ mark.manglar { background: none; border: 1pt solid #000; }
 .fase { break-inside: auto; }
 /* Lenkjer i teksten: adressa blir skriven ut, sidan ein ikkje kan klikke på papir */
 .del a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+/* Tabellar: tydelege linjer og plass til å skrive */
+.tabell-ramme { overflow: visible; }
+.tabell { border-collapse: collapse; width: 100%; break-inside: auto; }
+.tabell tr { break-inside: avoid; page-break-inside: avoid; }
+.tabell th, .tabell td { border: 1pt solid #000; padding: 1.5mm 2mm; }
+.tabell th { background: none; font-weight: 700; }
+.tabell td.tom { height: 9mm; }
+.tabell thead { display: table-header-group; }
+.video-lenkje { border: 1pt solid #000; display: block; }
+.video-ikon { background: none; color: #000; border: 1pt solid #000; }
+.svarplass { height: 22mm; background: none; border-bottom: 1pt solid #000; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 7mm, #000 7mm, #000 7.3mm); }

@@ -152,3 +152,25 @@ mark.manglar { background: #ffe08a; color: #000; font-weight: 700; padding: 0 .2
   /* Elevark og lærarrettleiing skil seg tydeleg på same side */
   .del { border-top-width: 6px; }
 }
+
+/* Tabellar (t.d. måleskjema). Tomme celler er til å skrive i. */
+.tabell-ramme { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
+.tabell { border-collapse: collapse; min-width: 50%; }
+.tabell th, .tabell td { border: 1px solid #6b6b6b; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.tabell th { background: var(--flate); }
+.tabell td.tom { height: 2.2rem; min-width: 5rem; }
+/* Videolenkjer (videoen blir ikkje bygd inn – det ville gitt sporing frå videotenesta) */
+.video-lenkje { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; border: 2px solid var(--primar); border-radius: 8px; padding: .5rem .9rem; margin: .75rem 0; }
+.video-lenkje a { font-weight: 600; }
+.video-ikon { display: inline-flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--primar); color: #fff; font-size: .85rem; text-decoration: none; }
+.video-teneste { color: var(--dempet); font-size: .9rem; }
+/* GIF-animasjonar: stillbilete + «Spel av» */
+.animasjon-styring { margin: .35rem 0 0; }
+.animasjon-knapp { margin-top: 0; min-height: 40px; padding: .35rem .8rem; }
+.animasjon-knapp[aria-pressed="true"] { background: var(--primar); color: #fff; }
+/* Svarplass og rapportmal */
+.svarplass { height: 4.5rem; margin: .25rem 0 1rem; background: repeating-linear-gradient(to bottom, transparent 0, transparent 1.45rem, #9a9a9a 1.45rem, #9a9a9a 1.5rem); max-width: 40rem; }
+.rapport-boks { background: #f4effb; border: 2px solid #5b2a86; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; max-width: 48rem; }
+.rapport-boks p { margin: .25rem 0 .5rem; }
+.rapport-boks details { margin-top: .5rem; background: #fff; border-radius: 6px; padding: .25rem .75rem; }
+.rapport-boks summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
