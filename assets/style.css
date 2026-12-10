@@ -102,7 +102,7 @@ body[data-type]:not([data-type="alle"]) .merke-type { display: none; }
 mark.manglar { background: #ffe08a; color: #000; font-weight: 700; padding: 0 .2rem; }
 .botn { border-top: 1px solid var(--kant); color: var(--dempet); padding: 1rem 0; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-/* Byggeinstruksjon */
+/* Førebuing (feltet heiter «bygg» i filene) */
 .bygg-boks { background: #eef6f0; border: 2px solid #1e5631; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; max-width: 48rem; }
 .bygg-boks p { margin: .25rem 0 .5rem; }
 .bygg-merknad { border-left: 4px solid #1e5631; background: #eef6f0; padding: .25rem 1rem; margin: 1rem 0; }
