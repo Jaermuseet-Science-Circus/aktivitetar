@@ -17,59 +17,58 @@
   });
 })();
 
-// Tilpassar aktivitetsteksten til vald type, trinn og ABC-nivå.
-// Valet blir berre lagra i adressa (?type=forsok&trinn=5-7&niva=B), ikkje i informasjonskapslar eller lokal lagring.
+// Tilpassar aktivitetsteksten til vald gjennomføring (type), trinn og ABC-nivå.
+// Vala står som valknappar i sidefeltet. Valet blir berre lagra i adressa (?type=forsok&trinn=5-7&niva=B),
+// ikkje i informasjonskapslar eller lokal lagring.
 (function () {
   var skjema = document.getElementById("variantval");
+  var tilpassa = document.getElementById("tilpassa");
   if (!skjema) return;
   skjema.hidden = false;
-  var menyar = Array.prototype.slice.call(skjema.querySelectorAll("select"));
-  var radioar = Array.prototype.slice.call(skjema.querySelectorAll("input[name=niva]"));
   var q = new URLSearchParams(location.search);
+  var grupper = ["type", "trinn", "niva"].filter(function (n) { return skjema.querySelector("input[name=" + n + "]"); });
+  var knappar = function (n) { return Array.prototype.slice.call(skjema.querySelectorAll("input[name=" + n + "]")); };
+  var valt = function (n) { var r = skjema.querySelector("input[name=" + n + "]:checked"); return r ? r.value : "alle"; };
+  // Val frå adressa (t.d. frå filteret på framsida eller ei lenkje som er delt)
+  grupper.forEach(function (n) { knappar(n).forEach(function (r) { if (r.value === q.get(n)) r.checked = true; }); });
 
-  menyar.forEach(function (m) {
-    var v = q.get(m.name);
-    for (var i = 0; i < m.options.length; i++) if (m.options[i].value === v) m.value = v;
-  });
-  radioar.forEach(function (r) { if (r.value === q.get("niva")) r.checked = true; });
-
-  function passar(verdiar, valt) {
-    return !verdiar || valt === "alle" || verdiar.split(" ").indexOf(valt) !== -1;
-  }
-  // Typar per trinn: eit val i éin meny skjuler det som ikkje passar i den andre (data-passar på valet)
-  function avgrens() {
-    menyar.forEach(function (m) {
-      var annan = menyar.filter(function (x) { return x !== m; })[0];
-      if (!annan) return;
-      Array.prototype.forEach.call(m.options, function (o) {
-        var passar = o.getAttribute("data-passar");
-        var ok = !passar || annan.value === "alle" || passar.split(" ").indexOf(annan.value) !== -1;
-        o.disabled = !ok; o.hidden = !ok;
+  // Typar per trinn: eit val i éi gruppe gjer det som ikkje passar i den andre, utilgjengeleg (data-passar)
+  function avgrens(sist) {
+    if (grupper.indexOf("type") === -1 || grupper.indexOf("trinn") === -1) return;
+    var par = { type: "trinn", trinn: "type" };
+    // Det brukaren nett valde, vinn: passar ikkje valet i den andre gruppa, blir det nullstilt
+    if (sist && par[sist]) {
+      var o = skjema.querySelector("input[name=" + sist + "]:checked"), p = o && o.getAttribute("data-passar"), annan = valt(par[sist]);
+      if (p && annan !== "alle" && p.split(" ").indexOf(annan) === -1) {
+        var standard = knappar(par[sist]).filter(function (r) { return r.value === "alle" || !r.getAttribute("data-passar") || r.getAttribute("data-passar").split(" ").indexOf(o.value) !== -1; })[0];
+        if (standard) standard.checked = true;
+      }
+    }
+    // Trinn er alltid tilgjengelege (vel ein eit trinn typen ikkje passar for, blir typen bytt); typar som ikkje passar valt trinn, blir merkte
+    ["type"].forEach(function (n) {
+      var annan = valt(par[n]);
+      knappar(n).forEach(function (r) {
+        var p = r.getAttribute("data-passar");
+        r.disabled = !!p && annan !== "alle" && p.split(" ").indexOf(annan) === -1;
+        r.parentNode.classList.toggle("utilgjengeleg", r.disabled);
       });
     });
-    menyar.forEach(function (m) { if (m.options[m.selectedIndex] && m.options[m.selectedIndex].disabled) m.value = "alle"; });
   }
+
+  function passar(verdiar, v) { return !verdiar || v === "alle" || verdiar.split(" ").indexOf(v) !== -1; }
+  var første = true;
   function oppdater(e) {
-    // Den menyen brukaren nett endra, vinn: den andre blir sett til «alle» om valet ikkje passar
-    if (e && e.target && e.target.tagName === "SELECT") {
-      var annan = menyar.filter(function (x) { return x !== e.target; })[0], o = e.target.options[e.target.selectedIndex];
-      if (annan && o && o.getAttribute("data-passar") && annan.value !== "alle" && o.getAttribute("data-passar").split(" ").indexOf(annan.value) === -1) annan.value = "alle";
-    }
-    avgrens();
-    var val = { type: "alle", trinn: "alle", niva: "alle" }, tekstar = [];
-    menyar.forEach(function (m) {
-      val[m.name] = m.value;
-      if (m.value !== "alle") tekstar.push(m.options[m.selectedIndex].text);
+    avgrens(e && e.target && e.target.name);
+    var val = { type: valt("type"), trinn: valt("trinn"), niva: valt("niva") }, tekstar = [];
+    grupper.forEach(function (n) {
+      var r = skjema.querySelector("input[name=" + n + "]:checked");
+      if (r && r.value !== "alle") tekstar.push(n === "niva" ? "Nivå " + r.value : r.parentNode.textContent.trim() + (n === "trinn" && r.value !== "vgs" ? " trinn" : ""));
     });
-    var r = skjema.querySelector("input[name=niva]:checked");
-    if (r) val.niva = r.value;
-    if (val.niva !== "alle") tekstar.push("Nivå " + val.niva);
     Object.keys(val).forEach(function (k) { document.body.setAttribute("data-" + k, val[k]); });
 
     Array.prototype.forEach.call(document.querySelectorAll(".variant"), function (v) {
       v.hidden = !Object.keys(val).every(function (k) { return passar(v.getAttribute("data-" + k), val[k]); });
     });
-    // Fasane i lærarrettleiinga (5E) som berre gjeld bestemte typar, t.d. engage = demonstrasjon
     Array.prototype.forEach.call(document.querySelectorAll("[data-fase-typar]"), function (f) {
       f.hidden = val.type !== "alle" && f.getAttribute("data-fase-typar").split(" ").indexOf(val.type) === -1;
     });
@@ -77,16 +76,25 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-fase-trinn]"), function (f) {
       if (val.trinn !== "alle" && f.getAttribute("data-fase-trinn").split(" ").indexOf(val.trinn) === -1) f.hidden = true;
     });
-    // Typar utan elevark (t.d. demonstrasjon): skjul elevarket og utskriftsknappane for det
+    // Typar utan elevark (rein demonstrasjon): skjul elevarket og utskriftene for det
     var utan = (skjema.getAttribute("data-utan-elevark") || "").split(" ").indexOf(val.type) !== -1 && val.type !== "alle";
-    Array.prototype.forEach.call(document.querySelectorAll(".del-elev, .krev-elevark"), function (e) {
-      (e.closest("li") || e).hidden = utan;
-      if (e.classList.contains("del-elev")) e.hidden = utan;
+    Array.prototype.forEach.call(document.querySelectorAll(".del-elev, .krev-elevark"), function (el) {
+      (el.closest("li") || el).hidden = utan;
+      if (el.classList.contains("del-elev")) el.hidden = utan;
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".ingen-elevark"), function (e) { e.hidden = !utan; });
-    Array.prototype.forEach.call(document.querySelectorAll(".valt-variant"), function (s) {
-      s.textContent = tekstar.length ? " – " + tekstar.join(", ") : "";
+    Array.prototype.forEach.call(document.querySelectorAll(".ingen-elevark"), function (el) { el.hidden = !utan; });
+    // Rapportmalen høyrer til forsøket
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vis-type]"), function (el) {
+      el.hidden = val.type !== "alle" && el.getAttribute("data-vis-type") !== val.type;
     });
+    var tekst = tekstar.length ? tekstar.join(" · ") : "Alle variantar";
+    Array.prototype.forEach.call(document.querySelectorAll(".valt-variant"), function (s) { s.textContent = tekstar.length ? " – " + tekstar.join(", ") : ""; });
+    Array.prototype.forEach.call(document.querySelectorAll(".tilpassa-hovud"), function (h) { h.hidden = false; h.querySelector(".tilpassa-val").textContent = tekst; });
+    // Ein kort markering viser at det er teksten til høgre som er endra (ikkje ved første lasting)
+    if (tilpassa && !første) {
+      tilpassa.classList.remove("oppdatert"); void tilpassa.offsetWidth; tilpassa.classList.add("oppdatert");
+    }
+    første = false;
 
     var p = new URLSearchParams();
     Object.keys(val).forEach(function (k) { if (val[k] !== "alle") p.set(k, val[k]); });
@@ -94,7 +102,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("a.behald-val"), function (a) {
       a.href = a.getAttribute("href").split("?")[0] + qs;
     });
-    try { history.replaceState(null, "", location.pathname + qs); } catch (e) { /* t.d. file:// */ }
+    try { history.replaceState(null, "", location.pathname + qs); } catch (err) { /* t.d. file:// */ }
   }
   skjema.addEventListener("change", oppdater);
   skjema.addEventListener("submit", function (e) { e.preventDefault(); });

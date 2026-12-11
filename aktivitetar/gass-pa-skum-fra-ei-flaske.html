@@ -13,58 +13,44 @@
 <header class="topp"><div class="ramme"><a class="logo" href="../index.html">Jærmuseet <span>Science Circus</span></a><p class="undertittel">Aktivitetar for skulen</p></div></header>
 <main id="hovud" class="ramme">
 <p class="brodsmule"><a href="../index.html">Alle aktivitetar</a></p>
+<header class="akt-hovud">
+<div class="akt-hovud-tekst">
 <h1>Elefanttannkrem</h1>
 <p class="ingress">Hydrogenperoksid, oppvaskmiddel og gjærløysing blir blanda i ei flaske på eit brett, og elevane følgjer med på kva som skjer. Aktiviteten kan gjennomførast som demonstrasjon, forsøk og utforsking.</p>
-
 <ul class="taggar" aria-label="Taggar"><li>Naturfag</li><li>Kjemi</li><li>5.–7. trinn</li><li>8.–10. trinn</li><li>Vidaregåande (VGS)</li><li>Forsøk</li><li>Demonstrasjon</li><li>Utforsking</li><li>Energi</li><li>Kjemiske reaksjoner</li><li>Stoffer og blandingar</li></ul>
-<form class="variantval ikkje-utskrift" id="variantval" aria-label="Tilpass aktiviteten" data-utan-elevark="demonstrasjon" hidden>
-<h2 class="liten">Tilpass teksten</h2>
-<div class="val-rad">
-<div><label for="vel-type">Gjennomføring</label>
-<select id="vel-type" name="type"><option value="alle">Alle typar</option><option value="forsok">Forsøk</option><option value="demonstrasjon">Demonstrasjon</option><option value="utforsking">Utforsking</option></select></div>
-<div><label for="vel-trinn">Trinn</label>
-<select id="vel-trinn" name="trinn"><option value="alle">Alle trinn</option><option value="5-7">5.–7. trinn</option><option value="8-10">8.–10. trinn</option><option value="vgs">Vidaregåande (VGS)</option></select></div>
-<fieldset class="niva-val"><legend>Nivå (ABC)</legend>
-<label><input type="radio" name="niva" value="alle" checked> Alle</label><label><input type="radio" name="niva" value="A"> A</label><label><input type="radio" name="niva" value="B"> B</label><label><input type="radio" name="niva" value="C"> C</label>
-</fieldset>
 </div>
-<p class="tips">Valet følgjer med til utskriftene. «Alle» viser alle variantane med merkelapp.</p>
-</form>
-<nav class="utskriftsval" aria-label="Utskrift"><h2 class="liten">Skriv ut</h2><ul>
-<li><a class="knapp behald-val krev-elevark" href="gass-pa-skum-fra-ei-flaske/elev.html">Elevark</a></li>
-<li><a class="knapp behald-val" href="gass-pa-skum-fra-ei-flaske/laerar.html">Lærarrettleiing</a></li>
-<li><a class="knapp behald-val krev-elevark" href="gass-pa-skum-fra-ei-flaske/begge.html">Elevark og lærarrettleiing</a></li></ul></nav>
 
-<section class="rapport-boks ikkje-utskrift krev-elevark" aria-labelledby="rapport-tittel"><h2 id="rapport-tittel" class="liten">Rapportmal for elevane</h2><p>Eit skjema elevane kan fylle ut under og etter aktiviteten. Last det ned og endre det i Word om du vil.</p><p><a class="knapp" href="gass-pa-skum-fra-ei-flaske/rapport.docx" download>Last ned rapportmalen (Word)</a></p><details><summary>Vis rapportmalen</summary>
-<p>Namn: ………… Klasse: ………… Dato: …………</p>
-<h3>Spørsmål eller gjetting</h3>
-<p>Kva trur du vil skje når stoffa blir blanda i flaska?</p>
-<div class="svarplass" aria-hidden="true"></div>
-<h3>Utstyr</h3>
-<p>Kva utstyr og kva stoff brukte de?</p>
-<div class="svarplass" aria-hidden="true"></div>
-<h3>Slik gjorde vi det</h3>
-<p>Kva gjorde de først, og kva gjorde de etterpå? Skriv eller teikn.</p>
-<div class="svarplass" aria-hidden="true"></div>
-<h3>Observasjonar</h3>
-<p>Skriv kva du ser i flaska og på brettet. Fyll ut tabellen.</p>
-<div class="tabell-ramme"><table class="tabell"><thead><tr><th scope="col">Når</th><th scope="col">Kva ser vi i flaska?</th><th scope="col">Kva ser vi på brettet?</th></tr></thead><tbody><tr><td class="tom"></td><td class="tom"></td><td class="tom"></td></tr><tr><td class="tom"></td><td class="tom"></td><td class="tom"></td></tr><tr><td class="tom"></td><td class="tom"></td><td class="tom"></td></tr><tr><td class="tom"></td><td class="tom"></td><td class="tom"></td></tr></tbody></table></div>
-<p>Korleis såg skummet ut? Skildre farge, form og kor mykje det var. Kjentest det varmt eller kaldt?</p>
-<div class="svarplass" aria-hidden="true"></div>
-<h3>Konklusjon</h3>
-<p>Var det slik de gjetta? Kva trur de skjedde i flaska?</p>
-<div class="svarplass" aria-hidden="true"></div>
-<h3>Feilkjelder og nye spørsmål</h3>
-<p>Kva kunne de gjort annleis neste gong? Kva lurer de på no?</p>
-<div class="svarplass" aria-hidden="true"></div>
-</details></section>
+</header>
+<div class="akt-oppsett">
+<aside class="sidefelt ikkje-utskrift" aria-label="Tilpass, skriv ut og last ned">
+<form class="sidekort tilpass" id="variantval" aria-labelledby="tilpass-tittel" hidden>
+<h2 class="sidekort-tittel" id="tilpass-tittel">Tilpass teksten</h2>
+<p class="sidekort-hjelp">Vala endrar elevarket og lærarrettleiinga (merkte «Tilpassa tekst»), og følgjer med til utskriftene.</p>
+<fieldset class="valgruppe"><legend>Gjennomføring</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="type" value="utforsking" checked> <span>Utforsking</span></label><label class="valknapp"><input type="radio" name="type" value="forsok"> <span>Forsøk</span></label></div>
+</fieldset>
+<fieldset class="valgruppe"><legend>Trinn</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="trinn" value="alle" checked> <span>Alle</span></label><label class="valknapp"><input type="radio" name="trinn" value="5-7"> <span>5.–7.</span></label><label class="valknapp"><input type="radio" name="trinn" value="8-10"> <span>8.–10.</span></label><label class="valknapp"><input type="radio" name="trinn" value="vgs"> <span>VGS</span></label></div>
+</fieldset>
+<fieldset class="valgruppe"><legend>Nivå (ABC)</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="niva" value="alle" checked> <span>Alle</span></label><label class="valknapp"><input type="radio" name="niva" value="A"> <span>A</span></label><label class="valknapp"><input type="radio" name="niva" value="B"> <span>B</span></label><label class="valknapp"><input type="radio" name="niva" value="C"> <span>C</span></label></div>
+</fieldset>
+</form>
+<nav class="sidekort" aria-labelledby="skrivut-tittel">
+<h2 class="sidekort-tittel" id="skrivut-tittel">Skriv ut og last ned</h2>
+<ul class="sidelenkjer"><li><a class="behald-val krev-elevark" href="gass-pa-skum-fra-ei-flaske/elev.html">Elevark</a></li><li><a class="behald-val" href="gass-pa-skum-fra-ei-flaske/laerar.html">Lærarrettleiing</a></li><li><a class="behald-val krev-elevark" href="gass-pa-skum-fra-ei-flaske/begge.html">Elevark og lærarrettleiing</a></li><li class="krev-elevark rapport-lenkje" data-vis-type="forsok"><a href="gass-pa-skum-fra-ei-flaske/rapport.docx" download>Rapportmal <span class="filinfo">(Word)</span></a></li></ul>
+<p class="sidekort-hjelp">Utskriftene er tilpassa A4. Bruk Ctrl/Cmd + P.</p>
+</nav>
+</aside>
+<div class="tilpassa" id="tilpassa">
+<p class="tilpassa-hovud" hidden><span class="tilpassa-etikett">Tilpassa tekst</span> <span class="tilpassa-val" aria-live="polite"></span></p>
 <p class="ingen-elevark" hidden>Den valde gjennomføringa har ikkje elevark. Sjå lærarrettleiinga.</p>
 <section class="del del-elev" aria-labelledby="elev-gass-pa-skum-fra-ei-flaske">
 <p class="del-merke">Elevark<span class="valt-variant"></span></p>
 <h2 id="elev-gass-pa-skum-fra-ei-flaske">Elefanttannkrem</h2>
 
-<h3>Utstyr</h3><ul><li>Labfrakk, vernebriller og hanskar</li><li>1 plastbrett med kant per gruppe</li><li>1 tom brusflaske per gruppe</li><li>1 begerglas (målebeger) per gruppe</li><li>Hydrogenperoksid 12 % – 50 mL per gruppe</li><li>Oppvaskmiddel – ein skvett per gruppe</li><li>Tørrgjær løyst i vatn – 50 mL gjærløysing per gruppe</li></ul>
-<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Bruk labfrakk, vernebriller og hanskar (alle tre skal vera på før forsøket startar).</li><li>Brettet skal stå rett og stødig.</li></ul></div>
+<div class="utstyr-tryggleik"><div class="utstyr"><h3>Utstyr</h3><ul><li>Labfrakk, vernebriller og hanskar</li><li>1 plastbrett med kant per gruppe</li><li>1 tom brusflaske per gruppe</li><li>1 begerglas (målebeger) per gruppe</li><li>Hydrogenperoksid 12 % – 50 mL per gruppe</li><li>Oppvaskmiddel – ein skvett per gruppe</li><li>Tørrgjær løyst i vatn – 50 mL gjærløysing per gruppe</li></ul></div>
+<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Bruk labfrakk, vernebriller og hanskar (alle tre skal vera på før forsøket startar).</li><li>Brettet skal stå rett og stødig.</li></ul></div></div>
 <div class="elev-felles">
 <p>Ei tom flaske står på eit brett. Oppi kjem det to væsker og ein skvett oppvaskmiddel. Kva trur du skjer når væskene blir blanda?</p>
 </div>
@@ -270,14 +256,14 @@
 <p>Hydrogenperoksid, oppvaskmiddel og gjærløysing blir blanda i ei flaske på eit brett, og elevane følgjer med på kva som skjer. Aktiviteten kan gjennomførast som demonstrasjon, forsøk og utforsking.</p>
 
 
-<h3>Utstyr</h3><ul><li>Labfrakk, vernebriller og hanskar</li><li>1 plastbrett med kant per gruppe</li><li>1 tom brusflaske per gruppe</li><li>1 begerglas (målebeger) per gruppe</li><li>Hydrogenperoksid 12 % – 50 mL per gruppe</li><li>Oppvaskmiddel – ein skvett per gruppe</li><li>Tørrgjær løyst i vatn – 50 mL gjærløysing per gruppe</li></ul>
-<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Bruk labfrakk, vernebriller og hanskar (alle tre skal vera på før forsøket startar).</li><li>Brettet skal stå rett og stødig.</li></ul></div>
+<div class="utstyr-tryggleik"><div class="utstyr"><h3>Utstyr</h3><ul><li>Labfrakk, vernebriller og hanskar</li><li>1 plastbrett med kant per gruppe</li><li>1 tom brusflaske per gruppe</li><li>1 begerglas (målebeger) per gruppe</li><li>Hydrogenperoksid 12 % – 50 mL per gruppe</li><li>Oppvaskmiddel – ein skvett per gruppe</li><li>Tørrgjær løyst i vatn – 50 mL gjærløysing per gruppe</li></ul></div>
+<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Bruk labfrakk, vernebriller og hanskar (alle tre skal vera på før forsøket startar).</li><li>Brettet skal stå rett og stødig.</li></ul></div></div>
 
 <div class="fasar">
-<section class="fase fase-engage" aria-labelledby="fase-engage" data-fase-typar="demonstrasjon">
+<section class="fase fase-engage" aria-labelledby="fase-engage">
 <h3 class="fase-tittel" id="fase-engage"><span class="fase-5e" lang="en">Engage</span> – demonstrasjon</h3>
 <p class="fase-hint">Skap undring – vis fenomenet utan å forklare.</p>
-<div class="variant variant-type" data-type="demonstrasjon">
+<div class="variant variant-type">
 <p class="variant-merke"><span class="merke merke-type">Demonstrasjon</span></p>
 <p>Set opp brettet og flaska framfor klassen. Vis dei ulike stoffa (hydrogenperoksid, oppvaskmiddel og gjærløysing) og la elevane kjenne att at det er tre ulike ting. Spør elevane kva dei trur vil skje når stoffa blir blanda, og la dei skrive eller teikne gjetta sine på førehand. Hell hydrogenperoksid og ein skvett oppvaskmiddel i flaska, og vis så gjærløysinga. Be elevane følgje nøye med på flaska før du tilset gjærløysinga. Tilset så gjærløysinga. Ikkje forklar kva som skjer her. Spør i staden: «Kva såg de?», «Var det slik de gjetta?»</p>
 </div>
@@ -364,6 +350,8 @@
 </section>
 </div>
 </section>
+</div>
+</div>
 </main>
 <footer class="botn"><div class="ramme"><p>Jærmuseet Science Circus. Denne nettsida brukar ingen informasjonskapslar eller sporing.</p></div></footer>
 <script src="../assets/variant.js" defer></script>

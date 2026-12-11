@@ -13,36 +13,44 @@
 <header class="topp"><div class="ramme"><a class="logo" href="../index.html">Jærmuseet <span>Science Circus</span></a><p class="undertittel">Aktivitetar for skulen</p></div></header>
 <main id="hovud" class="ramme">
 <p class="brodsmule"><a href="../index.html">Alle aktivitetar</a></p>
+<header class="akt-hovud">
+<div class="akt-hovud-tekst">
 <h1>Polarisert kunst</h1>
 <p class="ingress">Elevane ser på gjennomsiktig plast gjennom polariserte briller eller eit polariserande filter og oppdagar fargemønster som endrar seg når dei snur filteret eller held hovudet på skrå.</p>
-<figure class="framsidebilete"><img src="../bilete/bilete-3fe2f9.jpg" alt="Ein gjennomsiktig plastgaffel og fleire teipbitar på ein lys skjerm. Gaffelen og teipen viser fargerike mønster i blått, grønt og gult."></figure>
 <ul class="taggar" aria-label="Taggar"><li>Naturfag</li><li>5.–7. trinn</li><li>8.–10. trinn</li><li>Vidaregåande (VGS)</li><li>Forsøk</li><li>Demonstrasjon</li><li>Utforsking</li><li>Lys og fargar</li></ul>
-<form class="variantval ikkje-utskrift" id="variantval" aria-label="Tilpass aktiviteten" data-utan-elevark="demonstrasjon" hidden>
-<h2 class="liten">Tilpass teksten</h2>
-<div class="val-rad">
-<div><label for="vel-type">Gjennomføring</label>
-<select id="vel-type" name="type"><option value="alle">Alle typar</option><option value="forsok">Forsøk</option><option value="demonstrasjon">Demonstrasjon</option><option value="utforsking">Utforsking</option></select></div>
-<div><label for="vel-trinn">Trinn</label>
-<select id="vel-trinn" name="trinn"><option value="alle">Alle trinn</option><option value="5-7">5.–7. trinn</option><option value="8-10">8.–10. trinn</option><option value="vgs">Vidaregåande (VGS)</option></select></div>
-<fieldset class="niva-val"><legend>Nivå (ABC)</legend>
-<label><input type="radio" name="niva" value="alle" checked> Alle</label><label><input type="radio" name="niva" value="A"> A</label><label><input type="radio" name="niva" value="B"> B</label><label><input type="radio" name="niva" value="C"> C</label>
-</fieldset>
 </div>
-<p class="tips">Valet følgjer med til utskriftene. «Alle» viser alle variantane med merkelapp.</p>
+<figure class="framsidebilete"><img src="../bilete/bilete-3fe2f9.jpg" alt="Ein gjennomsiktig plastgaffel og fleire teipbitar på ein lys skjerm. Gaffelen og teipen viser fargerike mønster i blått, grønt og gult."></figure>
+</header>
+<div class="akt-oppsett">
+<aside class="sidefelt ikkje-utskrift" aria-label="Tilpass, skriv ut og last ned">
+<form class="sidekort tilpass" id="variantval" aria-labelledby="tilpass-tittel" hidden>
+<h2 class="sidekort-tittel" id="tilpass-tittel">Tilpass teksten</h2>
+<p class="sidekort-hjelp">Vala endrar elevarket og lærarrettleiinga (merkte «Tilpassa tekst»), og følgjer med til utskriftene.</p>
+<fieldset class="valgruppe"><legend>Gjennomføring</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="type" value="utforsking" checked> <span>Utforsking</span></label><label class="valknapp"><input type="radio" name="type" value="forsok"> <span>Forsøk</span></label></div>
+</fieldset>
+<fieldset class="valgruppe"><legend>Trinn</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="trinn" value="alle" checked> <span>Alle</span></label><label class="valknapp"><input type="radio" name="trinn" value="5-7"> <span>5.–7.</span></label><label class="valknapp"><input type="radio" name="trinn" value="8-10"> <span>8.–10.</span></label><label class="valknapp"><input type="radio" name="trinn" value="vgs"> <span>VGS</span></label></div>
+</fieldset>
+<fieldset class="valgruppe"><legend>Nivå (ABC)</legend>
+<div class="valknappar"><label class="valknapp"><input type="radio" name="niva" value="alle" checked> <span>Alle</span></label><label class="valknapp"><input type="radio" name="niva" value="A"> <span>A</span></label><label class="valknapp"><input type="radio" name="niva" value="B"> <span>B</span></label><label class="valknapp"><input type="radio" name="niva" value="C"> <span>C</span></label></div>
+</fieldset>
 </form>
-<nav class="utskriftsval" aria-label="Utskrift"><h2 class="liten">Skriv ut</h2><ul>
-<li><a class="knapp behald-val krev-elevark" href="polarisert-kunst/elev.html">Elevark</a></li>
-<li><a class="knapp behald-val" href="polarisert-kunst/laerar.html">Lærarrettleiing</a></li>
-<li><a class="knapp behald-val krev-elevark" href="polarisert-kunst/begge.html">Elevark og lærarrettleiing</a></li></ul></nav>
-
-
+<nav class="sidekort" aria-labelledby="skrivut-tittel">
+<h2 class="sidekort-tittel" id="skrivut-tittel">Skriv ut og last ned</h2>
+<ul class="sidelenkjer"><li><a class="behald-val krev-elevark" href="polarisert-kunst/elev.html">Elevark</a></li><li><a class="behald-val" href="polarisert-kunst/laerar.html">Lærarrettleiing</a></li><li><a class="behald-val krev-elevark" href="polarisert-kunst/begge.html">Elevark og lærarrettleiing</a></li></ul>
+<p class="sidekort-hjelp">Utskriftene er tilpassa A4. Bruk Ctrl/Cmd + P.</p>
+</nav>
+</aside>
+<div class="tilpassa" id="tilpassa">
+<p class="tilpassa-hovud" hidden><span class="tilpassa-etikett">Tilpassa tekst</span> <span class="tilpassa-val" aria-live="polite"></span></p>
 <p class="ingen-elevark" hidden>Den valde gjennomføringa har ikkje elevark. Sjå lærarrettleiinga.</p>
 <section class="del del-elev" aria-labelledby="elev-polarisert-kunst">
 <p class="del-merke">Elevark<span class="valt-variant"></span></p>
 <h2 id="elev-polarisert-kunst">Polarisert kunst</h2>
 
-<h3>Utstyr</h3><ul><li>Polariserte briller</li><li>Polariserande glas/filter</li><li>iPad eller annen skjerm</li><li>Gjennomsiktige plastgjenstandar av ulik type plast</li><li>Klar plastfolie/plastark</li><li>Teip, gjerne ulike typer</li><li>Polariserande ark</li></ul>
-<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Ha det for gildt</li></ul></div>
+<div class="utstyr-tryggleik"><div class="utstyr"><h3>Utstyr</h3><ul><li>Polariserte briller</li><li>Polariserande glas/filter</li><li>iPad eller annen skjerm</li><li>Gjennomsiktige plastgjenstandar av ulik type plast</li><li>Klar plastfolie/plastark</li><li>Teip, gjerne ulike typer</li><li>Polariserande ark</li></ul></div>
+<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Ha det for gildt</li></ul></div></div>
 <div class="elev-felles">
 <p>Gjennomsiktig plast ser kjedeleg ut til vanleg. Kva skjer med han når du ser på han gjennom polariserte briller eller eit polariserande filter?</p>
 <figure class="bilete-i-tekst"><img src="../bilete/bilete-3fe2f9.jpg" alt="Ein gjennomsiktig plastgaffel og fleire teipbitar på ein lys skjerm. Gaffelen og teipen viser fargerike mønster i blått, grønt og gult."></figure>
@@ -263,14 +271,14 @@
 <p>Elevane ser på gjennomsiktig plast gjennom polariserte briller eller eit polariserande filter og oppdagar fargemønster som endrar seg når dei snur filteret eller held hovudet på skrå.</p>
 
 
-<h3>Utstyr</h3><ul><li>Polariserte briller</li><li>Polariserande glas/filter</li><li>iPad eller annen skjerm</li><li>Gjennomsiktige plastgjenstandar av ulik type plast</li><li>Klar plastfolie/plastark</li><li>Teip, gjerne ulike typer</li><li>Polariserande ark</li></ul>
-<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Ha det for gildt</li></ul></div>
+<div class="utstyr-tryggleik"><div class="utstyr"><h3>Utstyr</h3><ul><li>Polariserte briller</li><li>Polariserande glas/filter</li><li>iPad eller annen skjerm</li><li>Gjennomsiktige plastgjenstandar av ulik type plast</li><li>Klar plastfolie/plastark</li><li>Teip, gjerne ulike typer</li><li>Polariserande ark</li></ul></div>
+<div class="tryggleik"><h3>Tryggleik</h3><ul><li>Ha det for gildt</li></ul></div></div>
 
 <div class="fasar">
-<section class="fase fase-engage" aria-labelledby="fase-engage" data-fase-typar="demonstrasjon">
+<section class="fase fase-engage" aria-labelledby="fase-engage">
 <h3 class="fase-tittel" id="fase-engage"><span class="fase-5e" lang="en">Engage</span> – demonstrasjon</h3>
 <p class="fase-hint">Skap undring – vis fenomenet utan å forklare.</p>
-<div class="variant variant-type" data-type="demonstrasjon">
+<div class="variant variant-type">
 <p class="variant-merke"><span class="merke merke-type">Demonstrasjon</span></p>
 <p>Hald ein gjennomsiktig plastgjenstand, til dømes ein plastgaffel, mot iPad-skjermen. Sjå først på han utan polariserande filter og la elevane seie kva dei ser. Sjå så gjennom eit polariserande glas, eller bruk polariserte briller. Be elevane gjette kva som vil skje før du gjer det. Drei glaset sakte og la elevane beskrive kva som endrar seg. Legg teipbitar på ei klar plastfolie og spør om elevane trur fargane vil endre seg. Ikkje forklar fenomenet no.</p>
 </div>
@@ -349,6 +357,8 @@
 </section>
 </div>
 </section>
+</div>
+</div>
 </main>
 <footer class="botn"><div class="ramme"><p>Jærmuseet Science Circus. Denne nettsida brukar ingen informasjonskapslar eller sporing.</p></div></footer>
 <script src="../assets/variant.js" defer></script>

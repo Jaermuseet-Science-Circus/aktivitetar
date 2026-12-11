@@ -54,3 +54,6 @@ mark.manglar { background: none; border: 1pt solid #000; }
 /* Biletrad: side om side på papiret òg */
 .biletrad { display: flex; flex-wrap: wrap; gap: 3mm 4mm; align-items: flex-start; break-inside: avoid; page-break-inside: avoid; }
 .biletrad > figure { margin: 0; width: min-content; }
+/* Sidefeltet og merket over innhaldet er berre for skjerm */
+.sidefelt, .tilpassa-hovud { display: none !important; }
+.akt-oppsett, .akt-hovud, .utstyr-tryggleik { display: block !important; }
