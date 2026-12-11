@@ -51,3 +51,6 @@ mark.manglar { background: none; border: 1pt solid #000; }
 .video-lenkje { border: 1pt solid #000; display: block; }
 .video-ikon { background: none; color: #000; border: 1pt solid #000; }
 .svarplass { height: 22mm; background: none; border-bottom: 1pt solid #000; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 7mm, #000 7mm, #000 7.3mm); }
+/* Biletrad: side om side på papiret òg */
+.biletrad { display: flex; flex-wrap: wrap; gap: 3mm 4mm; align-items: flex-start; break-inside: avoid; page-break-inside: avoid; }
+.biletrad > figure { margin: 0; width: min-content; }
